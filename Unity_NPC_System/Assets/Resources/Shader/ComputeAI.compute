@@ -6,6 +6,8 @@
 int2 CellBounds_uAI;
 int Step_uAI;
 int NpcCount_bNpcSurf;
+float RotationSpeed_uAI = 0.1;
+float MoveSpeed_uAI = 0.5;
 
 //RWStructuredBuffer<int> DataNpcId_bAI;
 StructuredBuffer<uint> DataNpcSeed_bAI;
@@ -73,8 +75,8 @@ void ComputeAI (uint3 ThreadPos : SV_DispatchThreadID)
 		{
 			int NpcId = CellsNpc_bAI[CellIndex];
 			uint StepSeed = DataNpcSeed_bAI[NpcId]+Step_uAI;
-			float2 CellRandUV = float2(float(CellPos.x), float(CellPos.y)) + float2(float(StepSeed), float(StepSeed)) * float2(1.41421356237, 3.14159);
-			float2 MoveHash = hash22(CellRandUV);
+			float2 CellRandUV = float2(float(CellPos.x), float(CellPos.y)) + float2(float(StepSeed), float(StepSeed)) * float2(11.29414261361356237, 34.9113164124159);
+			/*float2 MoveHash = hash22(CellRandUV);
 			//float HashRange = float(HashFull) / 0xffffffffu;
 			int2 Movement = int2(0, 0);
 			
@@ -101,19 +103,30 @@ void ComputeAI (uint3 ThreadPos : SV_DispatchThreadID)
 			else
 			{
 				Movement.y = 0;
+			}*/
+			
+			DataNpcDir_bAI[CellIndex] = normalize(lerp(DataNpcDir_bAI[CellIndex], hash22(CellRandUV), RotationSpeed_uAI));
+			DataCellMovement_bAI[CellIndex] = DataCellMovement_bAI[CellIndex] + DataNpcDir_bAI[CellIndex] * MoveSpeed_uAI;
+			
+			int2 Movement = int2(0, 0);
+			bool2 Moved = (DataCellMovement_bAI[CellIndex] > 1.0);
+			
+			if (Moved.x)
+			{
+				Movement.x = sign(DataCellMovement_bAI[CellIndex].x);
+				int DirSign = sign(DataNpcDir_bAI[CellIndex].x);
+				DataNpcDir_bAI[CellIndex].x = abs(DataNpcDir_bAI[CellIndex].x);
+			
 			}
 			
-			//Movement.x = (HashX < 2147483647u) ? 1 : -1;
-			//Movement.y = (HashY < 2147483647u) ? 1 : -1;
-			
 			//Movement = int2(0, 1);
-			DataNpcDir_bAI[NpcId] = float2(0.0, 0.0);
+			DataCellMovement_bAI[NpcId] = int2(0, 0);
 			CellsRace_bAI[CellIndex].y = NpcId;
 			if ((Movement + CellPos).x >= 0 && (Movement + CellPos).x < CellBounds_uAI.x && (Movement + CellPos).y >= 0 && (Movement + CellPos).y < CellBounds_uAI.y)
 			{
 				//CellsNpc_bAI[CellIndex] = -1;
 				//CellsNpc_bAI[CellPosToIndex(Movement + CellPos)] = NpcId;
-				DataNpcDir_bAI[NpcId] = float2(float(Movement.x), float(Movement.y));
+				DataCellMovement_bAI[NpcId] = Movement;
 				if (Movement.x > 0 || Movement.y > 0)
 				{
 					CellsRace_bAI[CellPosToIndex(Movement + CellPos)].x = NpcId;

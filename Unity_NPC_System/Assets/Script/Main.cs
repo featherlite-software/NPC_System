@@ -36,7 +36,7 @@ public class Main : MonoBehaviour
             int YPos = (Npc / (Settings.PathDataDimensions.x / 2))*2;
 
 			Settings.SpawnPositionsNpc[Npc] = new Vector2Int(XPos, YPos);
-            Settings.SeedNpc[Npc] = UnityEngine.Random.Range(0, 665536);
+            Settings.SeedNpc[Npc] = UnityEngine.Random.Range(0, 4096);  //UnityEngine.Random.Range(0, 665536);
         }
         
 
