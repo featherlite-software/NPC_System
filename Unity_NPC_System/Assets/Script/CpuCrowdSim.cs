@@ -1,4 +1,9 @@
+using System;
+using System.Buffers;
+using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
 public class NpcState {
@@ -14,7 +19,23 @@ public class NpcState {
 public class CpuCrowdSim
 {
 
-    NpcState NpcData;
+	public Material NpcMaterial;
+    public Mesh NpcMesh;
+	private RenderParams NpcRenderParams;
+
+	public int NpcCount = 0;
+    public List<NpcState> NpcData;
+    public List<UnityEngine.Matrix4x4> Positions;
+
+    public CpuCrowdSim () {
+        NpcData = new List<NpcState>();
+	}
+
+    public void Initialize () {
+		NpcRenderParams = new RenderParams(NpcMaterial);
+	}
     
-    
+    public void DrawNpcs () {
+        Graphics.RenderMeshInstanced(NpcRenderParams, NpcMesh, 0, Positions);
+    }
 }
