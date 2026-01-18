@@ -352,10 +352,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4619ae1b3fdae63489bd91f3762ab590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NpcMaterial: {fileID: 10302, guid: 0000000000000000f000000000000000, type: 0}
+  NpcMaterial: {fileID: 2100000, guid: 9ed08782aec33cd4abcf5429488fd13e, type: 2}
   NpcMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   AmountToSpawn: 1000
-  SpawnRange: {x: 100, y: 100, z: 100}
+  SpawnRange: {x: 100, y: 2, z: 100}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

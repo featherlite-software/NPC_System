@@ -29,10 +29,14 @@ public class CpuCrowdSim
 
     public CpuCrowdSim () {
         NpcData = new List<NpcState>();
+        Positions = new List<UnityEngine.Matrix4x4>();
 	}
 
     public void Initialize () {
 		NpcRenderParams = new RenderParams(NpcMaterial);
+        //NpcRenderParams.worldBounds = new Bounds(new UnityEngine.Vector3(-100.0f, -100.0f, -100.0f), new UnityEngine.Vector3(100.0f, 100.0f, 100.0f));
+        MonoBehaviour.print(Positions.Count);
+		MonoBehaviour.print(Positions[0]);
 	}
     
     public void DrawNpcs () {
