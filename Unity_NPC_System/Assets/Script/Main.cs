@@ -23,14 +23,21 @@ public class Main : MonoBehaviour
     {
         CrowdSim.NpcMaterial = NpcMaterial;
         CrowdSim.NpcMesh = NpcMesh;
+		CrowdSim.NpcCount = AmountToSpawn;
 
         for (int Index = 0; Index < AmountToSpawn; Index++) {
             UnityEngine.Matrix4x4 Position = UnityEngine.Matrix4x4.Translate(new Vector3(
 			UnityEngine.Random.Range(-SpawnRange.x, SpawnRange.x),
-			UnityEngine.Random.Range(-SpawnRange.y, SpawnRange.y),
+			0,
 			UnityEngine.Random.Range(-SpawnRange.z, SpawnRange.z)));
 
-			CrowdSim.Positions.Add(Position);
+			float Angle = (float)(UnityEngine.Random.Range(-180, 180));
+			UnityEngine.Matrix4x4 Rotation = UnityEngine.Matrix4x4.Rotate(Quaternion.Euler(0.0f,Angle,0.0f));
+
+			CrowdSim.Positions.Add(Position*Rotation);
+
+			NpcState NewNpc = new NpcState(Position * Rotation);
+			CrowdSim.NpcData.Add(NewNpc);
 			
         }
 
@@ -40,6 +47,7 @@ public class Main : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+		CrowdSim.StepSim((float)Time.deltaTime);
         CrowdSim.DrawNpcs();
 	}
 }
