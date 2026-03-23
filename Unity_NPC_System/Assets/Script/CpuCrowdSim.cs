@@ -43,17 +43,19 @@ public class CpuCrowdSim
 
     public CpuCrowdSim() {
         NpcData = new List<NpcState>();
-        AnimationFrameCount = AnimationMeshes.Length;
-        Positions = new List<UnityEngine.Matrix4x4>[AnimationFrameCount];
-        for (int Frame = 0; Frame < AnimationFrameCount; Frame++) {
-            Positions[Frame] = new List<UnityEngine.Matrix4x4>();
-        }
     }
 
     public void Initialize() {
         NpcRenderParams = new RenderParams(NpcMaterial);
-        //NpcRenderParams.worldBounds = new Bounds(new UnityEngine.Vector3(-100.0f, -100.0f, -100.0f), new UnityEngine.Vector3(100.0f, 100.0f, 100.0f));
-    }
+		MonoBehaviour.print(AnimationMeshes);
+		AnimationFrameCount = AnimationMeshes.Length;
+		Positions = new List<UnityEngine.Matrix4x4>[AnimationFrameCount];
+		for (int Frame = 0; Frame < AnimationFrameCount; Frame++)
+		{
+			Positions[Frame] = new List<UnityEngine.Matrix4x4>();
+		}
+		NpcRenderParams.worldBounds = new Bounds(new UnityEngine.Vector3(-1000.0f, -1000.0f, -1000.0f), new UnityEngine.Vector3(1000.0f, 1000.0f, 1000.0f));
+	}
 
     public void StepSim(float Delta) {
         //Compare performance of clearing buffers vs actually good solutuion later
@@ -73,8 +75,9 @@ public class CpuCrowdSim
     }
 
     public void DrawNpcs() {
-        for (int Index = 0; Index < AnimationFrameCount; Index++) { 
-            Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[Index], 0, Positions[Index]);
-        }
-    }
+		Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[0], 0, Positions[0]);
+		//for (int Index = 0; Index < AnimationFrameCount; Index++) { 
+		//   Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[Index], 0, Positions[0]);
+		//}
+	}
 }

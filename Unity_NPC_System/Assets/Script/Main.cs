@@ -44,7 +44,7 @@ public class Main : MonoBehaviour
 			//CrowdSim.Positions.Add(Position*Rotation);
 
 			NpcState NewNpc = new NpcState(Position * Rotation);
-			NewNpc.AnimationBegin = UnityEngine.Random.Range(0.0f, 10.0f);
+			NewNpc.AnimationBegin = UnityEngine.Random.Range(-10.0f, 0.0f);
 			CrowdSim.NpcData.Add(NewNpc);
 			
         }
