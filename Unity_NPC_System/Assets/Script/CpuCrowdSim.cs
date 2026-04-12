@@ -31,7 +31,6 @@ public class CpuCrowdSim
 {
 
     public Material NpcMaterial;
-    public Mesh NpcMesh;
     public Mesh[] AnimationMeshes;
     private RenderParams NpcRenderParams;
 
@@ -54,7 +53,7 @@ public class CpuCrowdSim
 		{
 			Positions[Frame] = new List<UnityEngine.Matrix4x4>();
 		}
-		NpcRenderParams.worldBounds = new Bounds(new UnityEngine.Vector3(-1000.0f, -1000.0f, -1000.0f), new UnityEngine.Vector3(1000.0f, 1000.0f, 1000.0f));
+		NpcRenderParams.worldBounds = new Bounds(new UnityEngine.Vector3(0.0f, 0.0f, 0.0f), new UnityEngine.Vector3(10000.0f, 10000.0f, 10000.0f));
 	}
 
     public void StepSim(float Delta) {
@@ -69,15 +68,13 @@ public class CpuCrowdSim
             Console.WriteLine(Direction);
             Npc.Pos.SetColumn(3, Position + Direction * Delta * 3);
             int CurrentFrame = ((int)Math.Floor((Time.time - Npc.AnimationBegin) / AnimationFrameTime)) % AnimationFrameCount;
-            Positions[CurrentFrame].Append<UnityEngine.Matrix4x4>(Npc.Pos);
-
+            Positions[CurrentFrame].Add(Npc.Pos);
         }
     }
 
     public void DrawNpcs() {
-		Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[0], 0, Positions[0]);
-		//for (int Index = 0; Index < AnimationFrameCount; Index++) { 
-		//   Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[Index], 0, Positions[0]);
-		//}
+		for (int Index = 0; Index < AnimationFrameCount; Index++) { 
+		   Graphics.RenderMeshInstanced(NpcRenderParams, AnimationMeshes[Index], 0, Positions[Index]);
+		}
 	}
 }

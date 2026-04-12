@@ -26,7 +26,6 @@ public class Main : MonoBehaviour
 	void Start()
 	{
 		CrowdSim.NpcMaterial = NpcMaterial;
-		CrowdSim.NpcMesh = NpcMesh;
 		CrowdSim.AnimationMeshes = new Mesh[2];
 		CrowdSim.AnimationMeshes[0] = AnimationStep1;
 		CrowdSim.AnimationMeshes[1] = AnimationStep2;

@@ -354,6 +354,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NpcMaterial: {fileID: 2100000, guid: 9ed08782aec33cd4abcf5429488fd13e, type: 2}
   NpcMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  AnimationStep1: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  AnimationStep2: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
   AmountToSpawn: 1000
   SpawnRange: {x: 100, y: 2, z: 100}
 --- !u!1660057539 &9223372036854775807
